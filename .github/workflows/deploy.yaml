@@ -146,7 +146,7 @@ jobs:
       issues: write
 
     environment:
-      name: "github-pages"
+      name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - name: Download Pages artifact
