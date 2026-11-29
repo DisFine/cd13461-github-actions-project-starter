@@ -43,7 +43,7 @@ jobs:
       - name: Checkout a copy of repository for testing job
         uses: actions/checkout@v4
 
-      - name: Setup Node.js version 18 or later
+      - name: Setup Node.js version 20
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -94,7 +94,7 @@ jobs:
         with:
           enablement: true
       
-      - name: Setup Node.js version 18 or later
+      - name: Setup Node.js version 20
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -132,8 +132,7 @@ jobs:
   deploy:
     name: Deploy
     needs: [test, build]
-    if: >
-      ${{
+    if: ${{
         needs.test.result == 'success' &&
         needs.build.result == 'success' &&
         github.event_name != 'pull_request' &&
@@ -147,9 +146,8 @@ jobs:
       issues: write
 
     environment:
-      name: github-pages
-      url: https://${{github.repository_owner}}.github.io/${{github.event.repository.name}}/
-   
+      name: "github-pages"
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - name: Download Pages artifact
         uses: actions/download-artifact@v4
@@ -176,7 +174,7 @@ jobs:
 
           case "$DEPLOY_OUTCOME" in 
             success)
-              STATUS = "succeeded"
+              STATUS="succeeded"
               ;;
             *) 
               STATUS="failed"
@@ -190,6 +188,6 @@ jobs:
             --title "$DATE - Deployment: $STATUS" \
             --body "URL: $URL"
             
-      - name: Fail if deployment failed
+      - name: Fail if the deployment failed
         if: ${{ steps.deploy.outcome != 'success' }}
         run: exit 1
