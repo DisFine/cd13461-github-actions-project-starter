@@ -1,4 +1,4 @@
-# CorpX Documentation
+# CorpX Documentation 
 
 Welcome to CorpX documentation! Our documentation serves as a vital resource for understanding our products, services, and processes. It ensures clarity, consistency, and accessibility for both internal teams and external users. We value your contributions to keeping our documentation robust and up-to-date.
 
@@ -162,7 +162,6 @@ spruecss-eleventy-documentation-template/
 ├─ README.md
 ├─ ...
 ```
-
 - **_data**: Some global data, like the name of your site and helpers like the active navigation element or current year.
 - **__includes**: All of the layout and partial templates.
 - **css**: The compiled CSS.
@@ -198,7 +197,6 @@ spruecss-eleventy-documentation-template/
 
     ```bash
     $ echo "owner/repository" | cut -d'/' -f2-
-
     repository
     ```
 
@@ -207,6 +205,5 @@ spruecss-eleventy-documentation-template/
     ```bash
     $ PATH_PREFIX="<name of your repository>"
     $ npm run prod
-
     ...
     ```
